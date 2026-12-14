@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vale Outlet | Vale Suíço Resort</title>
+<meta name="description" content="Vale Outlet: ofertas de até 20% off nas Experiências Únicas do Vale Suíço Resort, a 1 hora de São Paulo. Quantidade limitada, por poucos dias... ou horas!">
+<meta name="theme-color" content="#0B1D4D">
+<link rel="preload" as="image" href="img/hero_casal_boia.jpg">
+<link rel="preload" as="image" href="logo/logo_vale_outlet.webp">
+<style>
+@font-face{font-family:"Red Hat Display";src:url(fonts/RedHatDisplay-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Red Hat Display";src:url(fonts/RedHatDisplay-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"Red Hat Display";src:url(fonts/RedHatDisplay-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Red Hat Display";src:url(fonts/RedHatDisplay-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Red Hat Display";src:url(fonts/RedHatDisplay-Black.ttf) format("truetype");font-weight:900;font-display:swap}
+
+/* Identidade Vale Outlet: amarelo-ouro, ciano-azul e contorno marinho do lettering */
+:root{
+  --navy:#0B1D4D;--navy-2:#13306F;--navy-3:#1B3F8C;--deep:#050F2E;
+  --sol:#FFD600;--azul:#1A8CF2;--azul-2:#1466D6;--ciano:#33D9FF;
+  --gelo:#F1F7FF;--ink:#0B1D4D;--soft:#4F5D7C;--linha:#DCE6F3;
+  --g-sol:linear-gradient(180deg,#FFF06A 0%,#FFD600 45%,#FFA800 100%);
+  --g-ciano:linear-gradient(180deg,#46E2FF 0%,#22B4F8 50%,#1677EE 100%);
+  --f:"Red Hat Display",system-ui,sans-serif;
+  --wrap:1240px;--ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--f);color:var(--ink);background:#fff;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+p,li{text-wrap:pretty}h1,h2,h3{text-wrap:balance}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+
+.t-sol{background:var(--g-sol);-webkit-background-clip:text;background-clip:text;color:transparent}
+.t-ciano{background:var(--g-ciano);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-weight:800;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--azul-2);display:inline-flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:3px;border-radius:3px;background:var(--g-sol)}
+.h2{font-weight:900;color:var(--navy);font-size:clamp(34px,4vw,58px);line-height:1;letter-spacing:-.025em}
+.h2 .t-ciano{display:inline-block;filter:drop-shadow(0 3px 0 var(--navy))}
+.lead{font-size:19px;color:var(--soft);max-width:60ch}
+
+/* ---------- botões ---------- */
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:12px;font-weight:900;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:19px 30px;border-radius:999px;border:3px solid var(--navy);box-shadow:0 6px 0 var(--navy);transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .3s;white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none;transition:transform .3s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--navy)}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--navy)}
+.btn:hover svg.arrow{transform:translateX(4px)}
+.btn-sol{background:var(--g-sol);color:var(--navy)}
+.btn-sol::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-20deg);animation:shine 3.4s var(--ease) infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.btn-navy{background:var(--navy-2);color:#fff}
+.btn-navy:hover{background:var(--navy)}
+.dark .btn{border-color:var(--deep);box-shadow:0 6px 0 var(--deep)}
+.dark .btn:hover{box-shadow:0 8px 0 var(--deep)}
+.btn-glass{background:rgba(255,255,255,.1);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.dark .btn-glass{border-color:rgba(255,255,255,.75);box-shadow:none}
+.dark .btn-glass:hover{background:#fff;color:var(--navy);box-shadow:none}
+
+/* ---------- hero (dividido, as duas metades com a mesma altura) ---------- */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);min-height:min(100svh,940px);background:radial-gradient(110% 90% at 20% 45%,var(--navy-3) 0%,var(--navy-2) 42%,var(--navy) 100%);color:#fff;overflow:hidden;isolation:isolate}
+/* raios e brilho centralizados no logo Vale Outlet (--rx/--ry calculados no JS) */
+.hero .rays{position:absolute;z-index:-1;left:var(--rx,25%);top:var(--ry,40%);width:2600px;height:2600px;margin:-1300px 0 0 -1300px;background:repeating-conic-gradient(rgba(255,255,255,.075) 0deg 6deg,transparent 6deg 15deg);animation:spin 120s linear infinite;-webkit-mask:radial-gradient(circle,transparent 0,#000 9%,#000 22%,transparent 52%);mask:radial-gradient(circle,transparent 0,#000 9%,#000 22%,transparent 52%)}
+.hero .glow{position:absolute;z-index:-1;left:var(--rx,25%);top:var(--ry,40%);width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(70,226,255,.32) 0%,rgba(34,180,248,.14) 32%,transparent 62%);pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .txt{position:relative;display:flex;flex-direction:column;justify-content:center;padding:48px clamp(32px,5vw,90px) 64px max(32px,calc((100vw - var(--wrap))/2 + 32px))}
+.hero .vs{display:flex;align-items:center;gap:18px;font-weight:700;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.hero .vs img{height:46px;width:auto}
+.hero .vs span{padding-left:18px;border-left:1px solid rgba(255,255,255,.3);line-height:1.5}
+.hero .logo{width:min(100%,clamp(320px,30vw,420px));margin-top:clamp(22px,3.5vh,40px);margin-left:-14px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35));animation:pop 1s var(--ease) both .1s}
+@keyframes pop{0%{opacity:0;transform:scale(.7) rotate(-5deg)}70%{transform:scale(1.03)}100%{opacity:1;transform:none}}
+.hero h1{margin-top:18px;font-weight:600;font-size:clamp(22px,2vw,28px);line-height:1.2}
+.hero h1 strong{display:block;white-space:nowrap;font-weight:900;font-size:clamp(32px,3vw,46px);line-height:1;letter-spacing:-.02em;margin-top:4px}
+.hero h1 .x{display:inline-block;font-size:1.5em;line-height:.8;transform:rotate(-4deg);filter:drop-shadow(0 4px 0 var(--deep))}
+.hero .row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:26px}
+.timer{display:flex;align-items:center;gap:14px}
+.timer .lb{font-weight:800;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sol);line-height:1.35;max-width:9ch}
+.timer ol{list-style:none;display:flex;gap:6px}
+.timer li{min-width:56px;text-align:center;background:#fff;color:var(--navy);border-radius:12px;padding:6px 4px 4px;box-shadow:0 4px 0 var(--deep)}
+.timer b{display:block;font-weight:900;font-size:24px;line-height:1.05;font-variant-numeric:tabular-nums}
+.timer small{display:block;font-weight:700;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.hero .btns{margin-top:30px;flex-wrap:nowrap}
+.hero .btn{padding:17px 24px;font-size:14px}
+.hero .lines>*{opacity:0;transform:translateY(26px);animation:up .9s var(--ease) forwards}
+.hero .lines>*:nth-child(1){animation-delay:.05s}.hero .lines>*:nth-child(3){animation-delay:.45s}.hero .lines>*:nth-child(4){animation-delay:.6s}.hero .lines>*:nth-child(5){animation-delay:.75s}
+.hero .lines>.logo{opacity:1;transform:none}
+@keyframes up{to{opacity:1;transform:none}}
+
+.hero .pic{position:relative;overflow:hidden;clip-path:polygon(9% 0,100% 0,100% 100%,0 100%);background:#1d3a78}
+.hero .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:scale(1.1);animation:kb 2.6s var(--ease) forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,29,77,.35),transparent 30%),linear-gradient(0deg,rgba(11,29,77,.45),transparent 30%)}
+.hero .cred{position:absolute;z-index:2;right:22px;bottom:18px;font-size:12px;font-weight:600;color:rgba(255,255,255,.85)}
+.badge{position:absolute;display:grid;place-items:center;text-align:center;border-radius:50%;border:4px solid var(--navy);box-shadow:0 6px 0 var(--navy);font-weight:900;line-height:.85;color:var(--navy);background:var(--g-sol)}
+.badge b{display:block;letter-spacing:-.03em}
+.badge i{font-style:normal;display:block;letter-spacing:.1em;margin-top:4px}
+.badge small{display:block;font-size:12px;letter-spacing:.14em;margin-bottom:4px}
+.hero .badge{z-index:3;left:calc(56% - 34px);top:15%;width:150px;height:150px;transform:rotate(-12deg);animation:wob 3.4s ease-in-out infinite;border-color:var(--deep);box-shadow:0 6px 0 var(--deep)}
+.hero .badge b{font-size:46px}.hero .badge i{font-size:18px}
+@keyframes wob{50%{transform:rotate(-4deg) scale(1.05)}}
+.hero .tag10{position:absolute;z-index:3;right:28px;top:28px;background:var(--g-ciano);color:#fff;border:3px solid var(--deep);box-shadow:0 5px 0 var(--deep);border-radius:16px;padding:10px 16px;font-weight:900;font-size:15px;letter-spacing:.06em;text-transform:uppercase;transform:rotate(4deg);text-shadow:0 1px 0 rgba(11,29,77,.4)}
+
+/* ---------- letreiro de cupons ---------- */
+.ticker{position:relative;z-index:3;background:var(--g-sol);border-block:3px solid var(--navy);transform:rotate(-1.2deg);margin:-22px -20px 0;overflow:hidden;box-shadow:0 6px 0 var(--navy)}
+.ticker .run{display:flex;width:max-content;animation:run 40s linear infinite}
+.ticker span{display:flex;align-items:center;gap:22px;padding:15px 22px;font-weight:900;font-size:19px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);white-space:nowrap}
+.ticker span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--navy)}
+.ticker em{font-style:normal;color:var(--azul-2)}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* ---------- intro ---------- */
+.intro{padding:130px 0 100px;text-align:center}
+.intro h2{font-weight:900;font-size:clamp(32px,3.8vw,54px);line-height:1.02;letter-spacing:-.025em;color:var(--navy);max-width:20ch;margin:0 auto}
+.intro h2 .t-ciano{display:inline-block;filter:drop-shadow(0 3px 0 var(--navy))}
+.intro p{font-weight:500;font-size:clamp(20px,1.9vw,26px);line-height:1.42;color:var(--navy);max-width:960px;margin:30px auto 0}
+.intro p strong{font-weight:900;background:linear-gradient(transparent 62%,var(--sol) 62%)}
+.intro .ask{margin-top:34px;display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--azul-2)}
+.intro .ask svg{width:22px;height:22px}
+.intro .btns{justify-content:center;margin-top:24px}
+
+/* ---------- faixa de destaques ---------- */
+.bens{border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.bens ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
+.bens li{display:flex;align-items:center;gap:16px;padding:32px 26px;border-left:1px solid var(--linha);font-weight:900;font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);line-height:1.2}
+.bens li:first-child{border-left:0}
+.bens .ic{flex:none;width:56px;height:56px;border-radius:50%;background:var(--g-sol);border:3px solid var(--navy);box-shadow:0 4px 0 var(--navy);display:grid;place-items:center}
+.bens .ic svg{width:26px;height:26px;stroke:var(--navy);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- ofertas: blocos grandes alternados ---------- */
+.ofertas{position:relative;background:var(--navy);color:#fff;padding:130px 0 140px;overflow:hidden;isolation:isolate}
+.ofertas::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(50% 30% at 0% 10%,rgba(51,217,255,.2),transparent 70%),radial-gradient(40% 30% at 100% 55%,rgba(255,214,0,.12),transparent 70%),radial-gradient(50% 30% at 0% 95%,rgba(51,217,255,.16),transparent 70%)}
+.sec-hd{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:end;margin-bottom:90px}
+.sec-hd .h2{margin-top:20px}
+.ofertas .eyebrow{color:var(--ciano)}
+.ofertas .h2{color:#fff}
+.ofertas .h2 .t-sol{filter:drop-shadow(0 4px 0 var(--deep))}
+.ofertas .lead{color:rgba(255,255,255,.78)}
+
+.of{position:relative;display:grid;grid-template-columns:1.05fr .95fr;background:#fff;color:var(--navy);border:4px solid var(--deep);border-radius:40px;box-shadow:0 14px 0 var(--deep),0 50px 90px -40px rgba(0,0,0,.8);transition:transform .45s var(--ease),box-shadow .45s var(--ease),opacity .9s var(--ease)}
+.of:hover{transform:translateY(-6px);box-shadow:0 20px 0 var(--deep),0 60px 100px -40px rgba(0,0,0,.85)}
+.of+.of{margin-top:90px}
+.of:nth-child(even){grid-template-columns:.95fr 1.05fr}
+.of:nth-child(even) .media{order:2}
+.of .media{position:relative;min-height:540px}
+.of .ph{position:absolute;inset:0;border-radius:36px 0 0 36px;overflow:hidden;background:#cfe1f3}
+.of:nth-child(even) .ph{border-radius:0 36px 36px 0}
+.of .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.of:hover .ph img{transform:scale(1.05)}
+.of .badge{width:150px;height:150px;top:-36px;left:-34px;transform:rotate(-10deg);border-color:var(--deep);box-shadow:0 6px 0 var(--deep);transition:transform .6s var(--ease);z-index:2}
+.of:nth-child(even) .badge{left:auto;right:-34px;transform:rotate(10deg)}
+.of:hover .badge{transform:rotate(0) scale(1.06)}
+.of .badge b{font-size:50px}.of .badge i{font-size:19px}
+.of .hot{position:absolute;z-index:2;left:24px;bottom:24px;background:var(--navy);color:var(--sol);border:2px solid var(--sol);border-radius:999px;padding:8px 14px;font-weight:900;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.of .info{padding:clamp(40px,4.6vw,68px);display:flex;flex-direction:column;justify-content:center}
+.of .num{font-weight:900;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--azul-2);display:flex;align-items:center;gap:12px}
+.of .num::after{content:"";flex:1;max-width:80px;height:2px;background:var(--linha)}
+.of h3{margin-top:16px;font-weight:900;font-size:clamp(28px,2.5vw,36px);line-height:1.05;letter-spacing:-.02em;color:var(--navy)}
+.of h3 span{display:block;font-weight:500;color:var(--soft);font-size:.6em;letter-spacing:0;margin-bottom:6px}
+.of .pct{margin-top:18px;display:flex;align-items:flex-end;gap:12px;line-height:.82;font-weight:900;letter-spacing:-.045em}
+.of .pct b{font-size:clamp(100px,9.5vw,150px);background:var(--g-ciano);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 0 var(--navy))}
+.of .pct span{font-size:clamp(38px,3.4vw,52px);letter-spacing:-.01em;padding-bottom:10px;color:var(--navy)}
+.of .cond{margin-top:18px;font-size:18px;color:var(--soft)}
+.of .cond strong{color:var(--navy);font-weight:800}
+.cupom{margin-top:22px;display:flex;align-items:stretch;max-width:440px;border:2.5px dashed var(--azul-2);border-radius:18px;background:var(--gelo);overflow:hidden}
+.cupom code{flex:1;display:flex;align-items:center;padding:14px 20px;font-family:var(--f);font-weight:900;font-size:23px;letter-spacing:.08em;color:var(--navy)}
+.cupom button{display:flex;align-items:center;gap:8px;padding:0 20px;background:var(--navy);color:#fff;font-weight:900;font-size:12px;letter-spacing:.12em;text-transform:uppercase;transition:background .25s,color .25s}
+.cupom button:hover{background:var(--azul-2)}
+.cupom button svg{width:16px;height:16px}
+.cupom button.ok{background:#22B35A;color:#fff}
+.of .btns{margin-top:28px}
+.of .btn{border-color:var(--navy);box-shadow:0 6px 0 var(--navy)}
+
+/* ---------- FAQ ---------- */
+.faq-sec{padding:140px 0 130px}
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
+.faq .hd .lead{margin-top:22px}
+.faq .hd .btns{margin-top:30px}
+.faq .list{counter-reset:fq}
+.faq details{position:relative;isolation:isolate;border-bottom:1px solid var(--linha);counter-increment:fq;transition:border-color .4s}
+.faq details:first-child{border-top:1px solid var(--linha)}
+.faq details::before{content:"";position:absolute;z-index:-1;inset:-1px -28px;border-radius:22px;background:var(--gelo);opacity:0;transform:scale(.96,.7);transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.faq details::after{content:"";position:absolute;left:-28px;top:22px;bottom:22px;width:4px;border-radius:4px;background:var(--sol);transform:scaleY(0);transition:transform .6s var(--ease) .1s}
+.faq details.is-open{border-color:transparent}
+.faq details.is-open::before{opacity:1;transform:none}
+.faq details.is-open::after{transform:scaleY(1)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:22px;padding:26px 0;font-weight:700;font-size:20px;line-height:1.3;color:var(--navy);transition:color .3s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:counter(fq,decimal-leading-zero);flex:none;font-weight:900;font-size:14px;letter-spacing:.08em;color:var(--azul-2)}
+.faq summary .q{transition:transform .45s var(--ease)}
+.faq summary:hover{color:var(--azul-2)}
+.faq summary:hover .q{transform:translateX(6px)}
+.faq summary i{flex:none;margin-left:auto;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px var(--linha);position:relative;transition:background .35s,box-shadow .35s,transform .55s var(--ease)}
+.faq summary:hover i{box-shadow:inset 0 0 0 1.5px var(--navy)}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2.5px;background:var(--navy);transform:translate(-50%,-50%)}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .5s var(--ease)}
+.faq details.is-open summary i{background:var(--g-sol);box-shadow:inset 0 0 0 2.5px var(--navy);transform:rotate(180deg)}
+.faq details.is-open summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.faq .ans{overflow:hidden;color:var(--soft);font-size:17px;padding:0 70px 28px 44px}
+.faq .ans>div{opacity:0;transform:translateY(-10px);transition:opacity .45s ease .12s,transform .6s var(--ease) .12s}
+.faq details.is-open .ans>div{opacity:1;transform:none}
+.faq .ans p+p{margin-top:10px}
+.faq .ans strong{color:var(--navy)}
+
+/* ---------- fechamento ---------- */
+.close{position:relative;color:#fff;overflow:hidden;padding:170px 0;text-align:center}
+.close .bg{position:absolute;inset:-20% 0;background:url(img/fecho_aerea.jpg) center 40%/cover}
+.close::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,29,77,.55),rgba(11,29,77,.85))}
+.close .wrap{position:relative;z-index:2;max-width:980px}
+.close img.vo{width:min(70%,360px);margin:0 auto;filter:drop-shadow(0 14px 24px rgba(0,0,0,.4))}
+.close h2{margin-top:26px;font-weight:900;font-size:clamp(36px,5vw,72px);line-height:.98;letter-spacing:-.03em}
+.close p{margin:24px auto 0;max-width:44em;font-size:19px;opacity:.92}
+.close .btns{justify-content:center;margin-top:40px}
+
+/* ---------- rodapé ---------- */
+.ftr{background:var(--deep);color:rgba(255,255,255,.72);padding:60px 0 64px;font-size:14px}
+.ftr .wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:48px;align-items:center}
+.ftr .logos{display:flex;align-items:center;gap:22px}
+.ftr .logos img{height:58px;width:auto}
+.ftr .logos .vo{height:66px}
+.ftr address{font-style:normal;text-align:center;line-height:1.6}
+.ftr address b{color:#fff}
+.ftr address a{border-bottom:1px solid rgba(255,255,255,.35)}
+.ftr .soc{justify-self:end;display:flex;gap:12px}
+.ftr .soc a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;transition:.3s}
+.ftr .soc a:hover{background:var(--sol);border-color:var(--sol);color:var(--navy)}
+.ftr .soc svg{width:18px;height:18px}
+
+/* ---------- barra fixa mobile ---------- */
+.dock{position:fixed;z-index:60;left:10px;right:10px;bottom:10px;display:none;gap:8px;padding:8px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border:2.5px solid var(--navy);border-radius:999px;box-shadow:0 6px 0 var(--navy);transform:translateY(160%);transition:transform .5s var(--ease)}
+.dock.on{transform:none}
+.dock .btn{flex:1;padding:13px 8px;font-size:12px;gap:7px;border-width:2px;box-shadow:0 3px 0 var(--navy)}
+.dock .btn svg{width:16px;height:16px}
+
+.toast{position:fixed;z-index:80;left:50%;bottom:96px;translate:-50% 0;background:var(--navy);color:#fff;border:3px solid var(--sol);border-radius:16px;padding:14px 22px;font-weight:700;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;transform:translateY(20px);transition:.35s var(--ease);pointer-events:none;text-align:center;max-width:calc(100vw - 40px)}
+.toast.on{opacity:1;transform:none}
+.toast b{color:var(--sol)}
+
+.rv{opacity:0;transform:translateY(44px);transition:opacity .9s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.of.rv{transition:opacity .9s var(--ease),transform .6s var(--ease),box-shadow .45s var(--ease)}
+.of.rv.in:hover{transform:translateY(-6px)}
+
+@media (max-width:1080px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero .txt{padding:40px 32px 70px;align-items:center;text-align:center}
+  .hero .logo{margin-left:0}
+  .hero .row,.hero .btns{justify-content:center}
+  .hero .btns{flex-wrap:wrap}
+  .hero .pic{order:2;min-height:78vw;clip-path:polygon(0 7%,100% 0,100% 100%,0 100%)}
+  .hero .badge{left:24px;top:auto;bottom:28px}
+  .ticker{margin-top:-14px}
+  .bens ul{grid-template-columns:1fr 1fr}
+  .bens li:nth-child(3){border-left:0}
+  .bens li:nth-child(n+3){border-top:1px solid var(--linha)}
+  .sec-hd,.faq{grid-template-columns:1fr;gap:28px}
+  .of,.of:nth-child(even){grid-template-columns:1fr;max-width:640px;margin-left:auto;margin-right:auto}
+  .of:nth-child(even) .media{order:0}
+  .of .media{min-height:0}
+  .of .ph,.of:nth-child(even) .ph{position:relative;aspect-ratio:4/3.3;border-radius:36px 36px 0 0}
+  .ftr .wrap{grid-template-columns:1fr;justify-items:center;text-align:center;gap:26px}
+  .ftr .soc{justify-self:center}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .hero .txt{padding:28px 20px 56px}
+  .hero .vs{flex-direction:column;gap:10px}
+  .hero .vs img{height:40px}
+  .hero .vs span{border-left:0;padding-left:0;font-size:10.5px}
+  .hero .logo{width:min(86%,380px);margin-top:22px}
+  .hero h1{font-size:21px}
+  .hero h1 strong{font-size:32px;white-space:normal}
+  .timer{flex-direction:column;gap:8px}
+  .timer .lb{max-width:none}
+  .timer li{min-width:60px}
+  .btns{flex-direction:column;align-items:stretch;width:100%}
+  .btn{padding:17px 18px;font-size:14px}
+  .hero .pic{min-height:108vw}
+  .hero .badge{width:112px;height:112px;left:16px;bottom:20px}
+  .hero .badge b{font-size:34px}.hero .badge i{font-size:14px}.hero .badge small{font-size:10px}
+  .hero .tag10{right:16px;top:auto;bottom:30px;font-size:12px;padding:8px 12px}
+  .hero .cred{top:16%;bottom:auto;right:16px}
+  .ticker span{font-size:15px;padding:12px 16px}
+  .intro{padding:90px 0 72px}
+  .intro p{font-size:19px}
+  .intro .ask{flex-direction:column;gap:8px;font-size:13px}
+  .bens li{padding:22px 12px;gap:10px;font-size:12px;flex-direction:column;text-align:center}
+  .bens .ic{width:48px;height:48px}
+  .ofertas{padding:90px 0 100px}
+  .sec-hd{margin-bottom:64px}
+  .of+.of{margin-top:96px}
+  .of{border-radius:30px;border-width:3px}
+  .of .ph,.of:nth-child(even) .ph{aspect-ratio:4/3.6;border-radius:27px 27px 0 0}
+  .of .info{padding:28px 22px 32px}
+  .of .badge,.of:nth-child(even) .badge{width:108px;height:108px;top:-24px;right:-8px;left:auto;transform:rotate(10deg)}
+  .of .badge b{font-size:35px}.of .badge i{font-size:14px}
+  .of .hot{left:16px;bottom:16px}
+  .of .pct b{font-size:110px}
+  .cupom code{font-size:20px;padding:12px 14px}
+  .cupom button{padding:0 14px;font-size:11px}
+  .faq-sec{padding:90px 0}
+  .faq summary{font-size:17px;padding:20px 0;gap:14px}
+  .faq .ans{padding:0 6px 24px 36px;font-size:16px}
+  .faq details::before{inset:-1px -12px}
+  .faq details::after{left:-12px}
+  .close{padding:110px 0}
+  .ftr{padding:52px 0 110px}
+  .ftr .logos{flex-direction:column}
+  .dock{display:flex}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.hero .lines>*{opacity:1;transform:none}
+  .hero .pic img{transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></g></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.6 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></g></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></g></symbol>
+</svg>
+
+<!-- HERO -->
+<section class="hero dark">
+  <div class="rays" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>
+  <div class="txt lines">
+    <a class="vs js-site" data-utm="logo_topo" href="#"><img src="logo/LOGO_VALE-SUICO_LETRAS-BRANCAS_RESORT-BRANCO.svg" alt="Vale Suíço Resort"><span>Experiências únicas!<br>A 1 hora de São Paulo</span></a>
+    <img class="logo" src="logo/logo_vale_outlet.webp" alt="Vale Outlet" width="1000" height="733">
+    <h1>Desta vez, nem pisque: <strong>corre reservar em <span class="x t-sol">10x</span></strong></h1>
+    <div class="row">
+      <div class="timer" id="timer" aria-live="polite">
+        <span class="lb">Ofertas acabam em</span>
+        <ol>
+          <li><b data-t="d">00</b><small>dias</small></li>
+          <li><b data-t="h">00</b><small>horas</small></li>
+          <li><b data-t="m">00</b><small>min</small></li>
+          <li><b data-t="s">00</b><small>seg</small></li>
+        </ol>
+      </div>
+    </div>
+    <div class="btns">
+      <a class="btn btn-sol" href="#ofertas">Veja todas as ofertas <svg class="arrow"><use href="#arrow"/></svg></a>
+      <a class="btn btn-glass js-wa" href="#"><svg><use href="#wa"/></svg> Reserve com o time do Vale</a>
+    </div>
+  </div>
+  <div class="pic">
+    <img src="img/hero_casal_boia.jpg" alt="Casal se divertindo em boias amarelas no Rio Lento do Vale Suíço Resort" width="1122" height="1402" fetchpriority="high">
+    <span class="tag10">Em até 10x</span>
+    <span class="cred">Imagem: @fuitrip</span>
+  </div>
+  <div class="badge" aria-label="Até 20% off"><div><small>ATÉ</small><b>20%</b><i>OFF</i></div></div>
+</section>
+
+<!-- letreiro de cupons -->
+<div class="ticker" aria-hidden="true">
+  <div class="run" id="run">
+    <span>10% off · <em>VALEOUTLET10</em></span><span>5% off · <em>VALEOUTLET5</em></span><span>15% off · <em>VALEOUTLET15</em></span><span>20% off · <em>VALEOUTLET20</em></span><span>Em até 10x</span><span>Quantidade limitada</span>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="wrap">
+    <h2 class="rv">Estas ofertas também são válidas por alguns dias... <span class="t-ciano">ou horas!</span></h2>
+    <p class="rv">As ofertas Vale Outlet incluem as Experiências Únicas do Vale, com descontos que só aparecem de vez em quando... e que vão embora rapidinho. Grandes oportunidades para conhecer o Vale Suíço Resort ou para voltar com a família e trazer os amigos: <strong>no momento da reserva, use o código promocional de cada oferta.</strong></p>
+    <div class="ask rv"><svg><use href="#clock"/></svg> Cada oferta tem uma quantidade limitada de acomodações disponíveis.</div>
+    <div class="btns rv">
+      <a class="btn btn-sol" href="#ofertas">Veja todas as ofertas <svg class="arrow"><use href="#arrow"/></svg></a>
+      <a class="btn btn-navy js-wa" href="#"><svg><use href="#wa"/></svg> Reserve com o time do Vale</a>
+    </div>
+  </div>
+</section>
+
+<!-- destaques -->
+<section class="bens">
+  <ul class="wrap">
+    <li class="rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>Até 20% off com cupom</li>
+    <li class="rv"><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span>Reserve em até 10x</li>
+    <li class="rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M5 10V6h14v4M3 18v2M21 18v2"/></svg></span>Suíte VIP + 2 crianças cortesia</li>
+    <li class="rv"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 3v7a2 2 0 0 0 4 0V3M7 10v11M17 21V3c-2 1-3.5 3.5-3.5 7 0 1.5 1 2.5 3.5 2.5"/></svg></span>3 refeições diárias</li>
+  </ul>
+</section>
+
+<!-- OFERTAS -->
+<section class="ofertas dark" id="ofertas">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div class="rv">
+        <span class="eyebrow">Ofertas Vale Outlet</span>
+        <h2 class="h2">4 pacotes, 4 cupons: <span class="t-sol">escolha o seu e corre!</span></h2>
+      </div>
+      <p class="lead rv">Acomodação em Suíte VIP para 2 adultos, cortesia para 2 crianças até 6 anos e 3 refeições por dia. Copie o cupom da oferta e use no momento da reserva.</p>
+    </div>
+
+    <article class="of rv" data-cupom="VALEOUTLET10" data-utm="oferta_janeiro">
+      <div class="media">
+        <div class="ph"><img src="img/of1_aerea.jpg" alt="Vista aérea do Vale Suíço Resort com parque aquático, lago e montanhas" loading="lazy"></div>
+        <div class="badge"><div><b>10%</b><i>OFF</i></div></div>
+      </div>
+      <div class="info">
+        <span class="num">Oferta 01</span>
+        <h3><span>Pacote</span>25 a 29 de Janeiro 2027</h3>
+        <div class="pct"><b>10%</b><span>off</span></div>
+        <p class="cond">na reserva de <strong>4 diárias</strong> com o cupom</p>
+        <div class="cupom"><code>VALEOUTLET10</code><button type="button" class="js-copy"><svg><use href="#copy"/></svg> <span>Copiar</span></button></div>
+        <div class="btns"><a class="btn btn-sol js-offer" href="#">Garanta esta oferta <svg class="arrow"><use href="#arrow"/></svg></a></div>
+      </div>
+    </article>
+
+    <article class="of rv" data-cupom="VALEOUTLET5" data-utm="oferta_marco">
+      <div class="media">
+        <div class="ph"><img src="img/of2_tenis.jpg" alt="Quadra de tênis iluminada com raquetes e bolas" loading="lazy" style="object-position:50% 60%"></div>
+        <div class="badge"><div><b>5%</b><i>OFF</i></div></div>
+      </div>
+      <div class="info">
+        <span class="num">Oferta 02</span>
+        <h3><span>Pacote</span>12 a 14 de Março 2027</h3>
+        <div class="pct"><b>5%</b><span>off</span></div>
+        <p class="cond">na reserva de <strong>2 diárias</strong> com o cupom</p>
+        <div class="cupom"><code>VALEOUTLET5</code><button type="button" class="js-copy"><svg><use href="#copy"/></svg> <span>Copiar</span></button></div>
+        <div class="btns"><a class="btn btn-sol js-offer" href="#">Garanta esta oferta <svg class="arrow"><use href="#arrow"/></svg></a></div>
+      </div>
+    </article>
+
+    <article class="of rv" data-cupom="VALEOUTLET15" data-utm="oferta_abril">
+      <div class="media">
+        <div class="ph"><img src="img/of3_menina_cachorro.jpg" alt="Menina com cachorros à beira do lago do Vale Suíço Resort" loading="lazy" style="object-position:45% 60%"></div>
+        <div class="badge"><div><b>15%</b><i>OFF</i></div></div>
+      </div>
+      <div class="info">
+        <span class="num">Oferta 03</span>
+        <h3><span>Pacote</span>18 a 21 de Abril 2027</h3>
+        <div class="pct"><b>15%</b><span>off</span></div>
+        <p class="cond">na reserva de <strong>3 diárias</strong> com o cupom</p>
+        <div class="cupom"><code>VALEOUTLET15</code><button type="button" class="js-copy"><svg><use href="#copy"/></svg> <span>Copiar</span></button></div>
+        <div class="btns"><a class="btn btn-sol js-offer" href="#">Garanta esta oferta <svg class="arrow"><use href="#arrow"/></svg></a></div>
+      </div>
+    </article>
+
+    <article class="of rv" data-cupom="VALEOUTLET20" data-utm="oferta_junho">
+      <div class="media">
+        <div class="ph"><img src="img/of4_thermas_bebe.jpg" alt="Mãe e bebê na hidromassagem da Thermas Caverna do Vale" loading="lazy"><span class="hot">Maior desconto</span></div>
+        <div class="badge"><div><b>20%</b><i>OFF</i></div></div>
+      </div>
+      <div class="info">
+        <span class="num">Oferta 04</span>
+        <h3><span>Pacote</span>03 a 06 de Junho 2027</h3>
+        <div class="pct"><b>20%</b><span>off</span></div>
+        <p class="cond">na reserva de <strong>3 diárias</strong> com o cupom</p>
+        <div class="cupom"><code>VALEOUTLET20</code><button type="button" class="js-copy"><svg><use href="#copy"/></svg> <span>Copiar</span></button></div>
+        <div class="btns"><a class="btn btn-sol js-offer" href="#">Garanta esta oferta <svg class="arrow"><use href="#arrow"/></svg></a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- FAQ (regulamento) -->
+<section class="faq-sec">
+  <div class="wrap faq">
+    <div class="hd rv">
+      <span class="eyebrow">Dúvidas frequentes</span>
+      <h2 class="h2" style="margin-top:20px">Tudo sobre as ofertas <span class="t-ciano">Vale Outlet</span></h2>
+      <p class="lead">Antes de concluir a compra, consulte no motor de reservas ou com o time do Vale as condições da tarifa, os itens incluídos e as regras de pagamento.</p>
+      <div class="btns"><a class="btn btn-navy js-wa" href="#"><svg><use href="#wa"/></svg> Fale com o time do Vale</a></div>
+    </div>
+    <div class="list rv">
+      <details><summary><span class="q">Até quando posso reservar com os cupons?</span><i></i></summary><div class="ans"><div><p>A promoção é válida para reservas efetuadas de <strong>15/12/2026 a 15/01/2027</strong>. As ofertas são limitadas à disponibilidade de vagas por período e podem acabar antes.</p></div></div></details>
+      <details><summary><span class="q">O que está incluído nos pacotes?</span><i></i></summary><div class="ans"><div><p>Acomodação em <strong>Suíte VIP para 2 adultos</strong>, com cortesia para <strong>2 crianças até 6 anos</strong>. As diárias incluem <strong>3 refeições</strong>.</p><p>Não estão inclusos impostos e taxas. Hospedagem de dog de pequeno porte, SPA, tirolesa, bangalô privativo e fondues têm custo à parte.</p></div></div></details>
+      <details><summary><span class="q">Como uso o código promocional?</span><i></i></summary><div class="ans"><div><p>No momento da reserva, use o cupom da oferta escolhida. O desconto é aplicado sobre a <strong>tarifa flexível vigente</strong> no período de reserva. Os valores informados nas peças de divulgação e no motor de reservas do Resort já incluem os descontos.</p></div></div></details>
+      <details><summary><span class="q">Posso parcelar? Tem desconto à vista?</span><i></i></summary><div class="ans"><div><p>As reservas podem ser feitas em até 10x. O desconto à vista, quando houver, é válido para pagamento no ato da reserva. Consulte as regras de pagamento no motor de reservas ou com o time do Vale.</p></div></div></details>
+      <details><summary><span class="q">Posso cancelar ou reagendar a reserva?</span><i></i></summary><div class="ans"><div><p>Não. A tarifa das ofertas Vale Outlet é <strong>não reembolsável</strong> e a reserva <strong>não é reagendável</strong>.</p></div></div></details>
+      <details><summary><span class="q">Existe um mínimo de diárias?</span><i></i></summary><div class="ans"><div><p>Sim, cada oferta indica as diárias do pacote. Consulte a quantidade mínima de diárias por pacote e período.</p></div></div></details>
+      <details><summary><span class="q">As ofertas valem junto com outras promoções?</span><i></i></summary><div class="ans"><div><p>Não. Esta promoção não é cumulativa com outras promoções e condições do Resort e vale para reservas feitas diretamente com o Vale Suíço Resort, mediante disponibilidade de vagas. Valores e descontos estão sujeitos a alterações sem prévio aviso.</p></div></div></details>
+      <details><summary><span class="q">Quais são os horários de check-in e checkout?</span><i></i></summary><div class="ans"><div><p>Check-in às <strong>17h00</strong> e checkout às <strong>14h00</strong>. As atividades de lazer e gastronômicas estão sujeitas a alterações sem prévio aviso.</p></div></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- FECHAMENTO -->
+<section class="close dark">
+  <div class="bg" id="closeBg"></div>
+  <div class="wrap">
+    <img class="vo rv" src="logo/logo_vale_outlet.webp" alt="Vale Outlet" loading="lazy">
+    <h2 class="rv">Desta vez, nem pisque: <span class="t-sol">corre reservar!</span></h2>
+    <p class="rv">Ofertas por alguns dias... ou horas, com acomodações limitadas. A 1 hora de São Paulo.</p>
+    <div class="btns rv">
+      <a class="btn btn-sol js-book" data-utm="reserve_online_24h" href="#">Reserve online 24 horas <svg class="arrow"><use href="#arrow"/></svg></a>
+      <a class="btn btn-glass js-wa" href="#"><svg><use href="#wa"/></svg> Reserve com o time do Vale</a>
+    </div>
+  </div>
+</section>
+
+<!-- RODAPÉ -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="logos">
+      <a class="js-site" data-utm="logo_rodape" href="#"><img src="logo/LOGO_VALE-SUICO_LETRAS-BRANCAS_RESORT-BRANCO.svg" alt="Vale Suíço Resort"></a>
+      <img class="vo" src="logo/logo_vale_outlet.webp" alt="Vale Outlet" loading="lazy">
+    </div>
+    <address><b>Vale Suíço Resort, a 1 hora de São Paulo</b><br>Rodovia Fernão Dias, KM 931 · Itapeva – MG<br>Reservas online 24h · <a class="js-site" data-utm="rodape_site" href="#">valesuico.com.br</a></address>
+    <div class="soc">
+      <a class="js-wa" href="#" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
+      <a href="https://www.instagram.com/valesuico/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#ig"/></svg></a>
+      <a href="https://www.google.com/maps/place/Vale+Su%C3%AD%C3%A7o+Resort/@-22.787407,-46.230469,10z/data=!4m9!3m8!1s0x94ceaab61620879f:0x2fb2966b04ac4655!5m2!4m1!1i2!8m2!3d-22.7874073!4d-46.2304687!16s%2Fg%2F12qh15gf2?hl=pt-BR" target="_blank" rel="noopener" aria-label="Como chegar"><svg><use href="#pin"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <a class="btn btn-sol js-book" data-utm="barra_mobile" href="#">Reserve 24h <svg class="arrow"><use href="#arrow"/></svg></a>
+  <a class="btn btn-navy js-wa" href="#"><svg><use href="#wa"/></svg> Time do Vale</a>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== links (editar aqui ao publicar) ===== */
+const BOOK_BASE = 'https://book.omnibees.com/hotel/8164';
+const UTM = {utm_source:'lp',utm_medium:'landing_page',utm_campaign:'vale_outlet_dez'};
+const book = c => BOOK_BASE + '?' + new URLSearchParams({...UTM, utm_content:c});
+const SITE = c => 'https://valesuico.com.br/?' + new URLSearchParams({...UTM, utm_content:c});
+const WA = 'https://api.whatsapp.com/send/?phone=551150313000&text=' + encodeURIComponent('Oi, vim pela página Vale Outlet e quero reservar');
+const FIM = new Date('2027-01-15T23:59:59-03:00'); // fim da promoção (regulamento, item 1)
+
+const ext=a=>{a.target='_blank';a.rel='noopener'};
+document.querySelectorAll('.js-book').forEach(a=>{a.href=book(a.dataset.utm||'reserve_online');ext(a)});
+document.querySelectorAll('.js-site').forEach(a=>{a.href=SITE(a.dataset.utm);ext(a)});
+document.querySelectorAll('.js-wa').forEach(a=>{a.href=WA;ext(a)});
+
+/* cupons */
+const toast=document.getElementById('toast');let tt;
+function say(h){toast.innerHTML=h;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3200)}
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();const ok=document.execCommand('copy');x.remove();return ok}}
+const msg=c=>'Cupom <b>'+c+'</b> copiado! Cole no campo de código promocional.';
+document.querySelectorAll('.of').forEach(card=>{
+  const c=card.dataset.cupom,b=card.querySelector('.js-copy'),o=card.querySelector('.js-offer');
+  o.href=book(card.dataset.utm);ext(o);
+  b.addEventListener('click',async()=>{if(await copy(c)){b.classList.add('ok');b.querySelector('span').textContent='Copiado!';say(msg(c));setTimeout(()=>{b.classList.remove('ok');b.querySelector('span').textContent='Copiar'},2500)}});
+  o.addEventListener('click',()=>{copy(c);say(msg(c))});
+});
+
+/* contagem regressiva */
+const T={};document.querySelectorAll('[data-t]').forEach(e=>T[e.dataset.t]=e);
+const p2=n=>String(n).padStart(2,'0');
+function tick(){let s=Math.max(0,Math.floor((FIM-Date.now())/1000));
+  if(s===0)document.querySelector('#timer .lb').textContent='Consulte disponibilidade';
+  T.d.textContent=p2(Math.floor(s/86400));s%=86400;T.h.textContent=p2(Math.floor(s/3600));s%=3600;T.m.textContent=p2(Math.floor(s/60));T.s.textContent=p2(s%60)}
+tick();setInterval(tick,1000);
+
+/* raios do hero apontando para o logo */
+const hero=document.querySelector('.hero'),hlogo=hero.querySelector('.logo');
+function placeRays(){const h=hero.getBoundingClientRect(),l=hlogo.getBoundingClientRect();
+  hero.style.setProperty('--rx',(l.left-h.left+l.width/2)+'px');hero.style.setProperty('--ry',(l.top-h.top+l.height/2)+'px')}
+placeRays();addEventListener('load',placeRays);addEventListener('resize',placeRays);setTimeout(placeRays,1200);
+
+/* letreiro infinito */
+const run=document.getElementById('run');run.innerHTML+=run.innerHTML;
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));el.style.transitionDelay=Math.min(sib.indexOf(el),5)*90+'ms';io.observe(el)});
+
+/* parallax do fechamento + barra mobile */
+const dock=document.getElementById('dock'),closeBg=document.getElementById('closeBg');let tk=false;
+function onScroll(){const y=scrollY,h=innerHeight;
+  dock.classList.toggle('on',y>h*.8&&h+y<document.body.scrollHeight-260);
+  const r=closeBg.parentElement.getBoundingClientRect();
+  if(r.top<h&&r.bottom>0)closeBg.style.translate=`0 ${Math.max(-120,Math.min(120,(r.top+r.height/2-h/2)*-.12))}px`;
+  tk=false}
+addEventListener('scroll',()=>{if(!tk){requestAnimationFrame(onScroll);tk=true}},{passive:true});onScroll();
+
+/* FAQ: uma aberta por vez */
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const faqs=[...document.querySelectorAll('.faq details')],EZ='cubic-bezier(.22,.8,.24,1)';
+function faqClose(d){const a=d.querySelector('.ans');d.classList.remove('is-open');
+  const an=a.animate([{height:a.offsetHeight+'px'},{height:'0px'}],{duration:reduce?0:420,easing:EZ});
+  an.onfinish=()=>{if(!d.classList.contains('is-open'))d.open=false}}
+function faqOpen(d){const a=d.querySelector('.ans');d.open=true;d.classList.add('is-open');
+  a.animate([{height:'0px'},{height:a.scrollHeight+'px'}],{duration:reduce?0:560,easing:EZ})}
+faqs.forEach(d=>d.querySelector('summary').addEventListener('click',e=>{e.preventDefault();
+  if(d.classList.contains('is-open'))faqClose(d);else{faqs.forEach(o=>{if(o!==d&&o.classList.contains('is-open'))faqClose(o)});faqOpen(d)}}));
+faqOpen(faqs[0]);
+</script>
+</body>
+</html>
